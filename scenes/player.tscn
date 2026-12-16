@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://v8dtbaya8811"]
+
+[ext_resource type="Script" uid="uid://cd7hgvh1jd7mi" path="res://scenes/player.gd" id="1_g2els"]
+[ext_resource type="Texture2D" uid="uid://iut854wtnsvc" path="res://Frederick-export.png" id="2_qhqgy"]
+[ext_resource type="AudioStream" uid="uid://b3w77yasyarp2" path="res://pop.mp3" id="3_qhqgy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dqkch"]
+size = Vector2(59, 119)
+
+[node name="Player" type="CharacterBody2D" unique_id=2119466199]
+position = Vector2(0, 300)
+motion_mode = 1
+script = ExtResource("1_g2els")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1727047026]
+position = Vector2(0.5, 0.5)
+scale = Vector2(2.171875, 2.171875)
+texture = ExtResource("2_qhqgy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1584564444]
+position = Vector2(-2.5, -0.5)
+shape = SubResource("RectangleShape2D_dqkch")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1133694157]
+offset = Vector2(0, 300)
+limit_top = 0
+limit_bottom = 640
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=149162369]
+stream = ExtResource("3_qhqgy")
+volume_db = -11.692
+pitch_scale = 1.47
